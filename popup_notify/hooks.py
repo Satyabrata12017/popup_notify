@@ -26,7 +26,9 @@ app_license = "mit"
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/popup_notify/css/popup_notify.css"
-# app_include_js = "/assets/popup_notify/js/popup_notify.js"
+app_include_js = [
+    "/assets/popup_notify/js/notification_popup.js"
+    ]
 
 # include js, css files in header of web template
 # web_include_css = "/assets/popup_notify/css/popup_notify.css"
@@ -137,13 +139,11 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Notification Log": {
+        "after_insert": "popup_notify.utils.notification_utils.show_notification_popup"
+    }
+}
 
 # Scheduled Tasks
 # ---------------
